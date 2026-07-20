@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Jobs</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+<body>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <div>
+            <h1>💼 Jobs Page</h1>
+            <p>All Jobs From Database</p>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Skills</th>
+            </tr>
+
+            {% for job in jobs %}
+
+            <tr>
+
+                <td>{{ job[0] }}</td>
+                <td>{{ job[1] }}</td>
+                <td>{{ job[2] }}</td>
+                <td>{{ job[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

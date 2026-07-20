@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Job Portal Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+<body>
+
+<!-- Animated Background -->
+
+<div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<!-- Login Container -->
+
+<div class="login-container">
+
+    <!-- Left Side -->
+
+    <div class="left-side">
+
+        <div class="logo">
+            🚀 AI Nexus
+        </div>
+
+        <h1>
+            Welcome Back To <span>AI Hiring</span>
+        </h1>
+
+        <p>
+            Login to access AI-powered job recommendations,
+            resume analysis, smart hiring insights and futuristic
+            career opportunities.
+        </p>
+
+        <div class="ai-card">
+            🤖 AI Match Accuracy: 95%
+        </div>
+
+        <div class="ai-card">
+            📄 Resume Skills Detection Enabled
+        </div>
+
+        <div class="ai-card">
+            💼 10K+ Real-Time Tech Jobs
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right-side">
+
+        <div class="login-box">
+
+            <h2>Login</h2>
+
+            <p>
+                Enter your account credentials to continue.
+            </p>
+
+            <form action="/login" method="POST">
+
+                <div class="input-box">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login To Dashboard
+                </button>
+
+            </form>
+
+            <div class="bottom-links">
+                Don't have an account?
+                <a href="/register">Create Account</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Analysis</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='resume_success.css') }}">
+
+</head>
+<body>
+
+<!-- Background Glow -->
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- Main Container -->
+
+<div class="analysis-container">
+    <div class="card dashboard-card">
+
+    <div class="card-header">
+        <h2>🤖 AI Career Dashboard</h2>
+    </div>
+
+    <div class="skills-container">
+
+        <a href="#skills-card">
+            <span class="skill-tag">🚀 Skills Analysis</span>
+        </a>
+
+        <a href="#missing-skills-card">
+            <span class="skill-tag">🎯 Missing Skills</span>
+        </a>
+
+        <a href="#ats-card">
+        <span class="skill-tag">🤖 ATS Score</span>
+        </a>
+
+        <a href="#resume-grade-card">
+            <span class="skill-tag">🏆 Resume Grade</span>
+        </a>
+
+        <a href="#career-card">
+        <span class="skill-tag">💼 Career Recommendation</span>
+        </a>
+
+        <a href="#suggestions-card">
+            <span class="skill-tag">📈 AI Suggestions</span>
+        </a>
+
+        
+    </div>
+
+</div>
+
+    <!-- Left Side -->
+
+    <div class="left-panel">
+
+    <div class="ai-badge">
+        🤖 AI Resume Intelligence
+    </div>
+
+    <h1>
+        Resume Analysis
+        <span>Completed Successfully</span>
+    </h1>
+
+    <p>
+        Your resume has been analyzed using AI-powered
+        skill detection and smart career intelligence.
+    </p>
+
+    <div class="score-card">
+
+        <div class="circle">
+            <h2>{{ resume_score }}%</h2>
+        </div>
+
+        <div>
+            <h3>Resume Strength</h3>
+            <p>
+                Your profile is optimized for modern
+                tech opportunities.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Career Recommendation -->
+
+    <div class="card"id="career-card" style="margin-top:20px;">
+
+        <div class="card-header">
+            <h2>💼 Recommended Careers</h2>
+        </div>
+
+        <div class="skills-container">
+
+            {% for career in career_recommendations %}
+
+            <span class="skill-tag">
+                {{ career }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+     <!-- ATS Score -->
+
+<div class="card" id="ats-card" style="margin-top:20px;">
+
+    <div class="card-header">
+        <h2>🤖 ATS Compatibility Score</h2>
+    </div>
+
+    <div class="skills-container">
+
+        <span class="skill-tag">
+            {{ ats_score }}%
+        </span>
+
+    </div>
+
+</div>
+
+<!-- Resume Grade -->
+
+<div class="card" id="resume-grade-card" style="margin-top:20px;">
+
+    <div class="card-header">
+        <h2>🏆 Resume Grade</h2>
+    </div>
+
+    <div class="skills-container">
+
+        <span class="skill-tag">
+            {{ resume_grade }}
+        </span>
+
+    </div>
+
+</div>
+
+<div class="suggestion-item">
+
+{% if resume_grade == "A+" %}
+🌟 Excellent Resume - Job Ready
+
+{% elif resume_grade == "A" %}
+🚀 Very Good Resume
+
+{% elif resume_grade == "B" %}
+👍 Good Resume
+
+{% elif resume_grade == "C" %}
+📚 Average Resume - Improve Skills
+
+{% else %}
+⚠ Needs Improvement
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+        <h2>💪 Resume Strengths</h2>
+    </div>
+
+    <div class="suggestions-container">
+
+        {% for strength in strengths %}
+
+        <div class="suggestion-item">
+            ✅ {{ strength }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</div>  <!-- left-panel yahan close hoga -->
+
+ <!-- Right Side -->
+
+    <div class="right-panel">
+        
+
+        <!-- Skills -->
+
+        <div class="card"id="skills-card">
+
+            <div class="card-header">
+                <h2>🚀 Detected Skills</h2>
+            </div>
+
+            <div class="skills-container">
+
+                {% for skill in detected_skills %}
+
+                <span class="skill-tag">
+                    {{ skill }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Missing Skills -->
+
+<div class="card"id="missing-skills-card">
+
+    <div class="card-header">
+        <h2>🎯 Recommended Skills To Learn</h2>
+    </div>
+
+    <div class="skills-container">
+
+        {% for skill in missing_skills %}
+
+        <span class="skill-tag">
+            {{ skill }}
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+    <!-- Learning Roadmap -->
+
+<div class="card" id="roadmap-card">
+
+    <div class="card-header">
+        <h2>📚 Learning Roadmap</h2>
+    </div>
+
+    <div class="suggestions-container">
+
+        <div class="suggestion-item">
+            Step 1 → Learn JavaScript
+        </div>
+
+        <div class="suggestion-item">
+            Step 2 → Learn React
+        </div>
+
+        <div class="suggestion-item">
+            Step 3 → Learn Git & GitHub
+        </div>
+
+        <div class="suggestion-item">
+            Step 4 → Build Real Projects
+        </div>
+
+        <div class="suggestion-item">
+            Step 5 → Apply For Jobs
+        </div>
+
+    </div>
+
+</div>
+
+        
+        <!-- Suggestions -->
+
+        <div class="card"id="suggestions-card">
+
+            <div class="card-header">
+                <h2>📈 AI Suggestions</h2>
+            </div>
+
+            <div class="suggestions-container">
+
+                {% for s in suggestions %}
+
+                <div class="suggestion-item">
+                    ⚡ {{ s }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="buttons" id="job-matching-section">
+
+
+            <a href="/search">
+                <button class="primary-btn">
+                    Find Matching Jobs
+                </button>
+            </a>
+
+            <a href="/dashboard">
+                <button class="secondary-btn">
+                    Upload Another Resume
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+

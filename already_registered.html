@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Already Registered</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:#020617;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+/* Glow */
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.35;
+}
+
+.glow1{
+    width:350px;
+    height:350px;
+    background:#2563eb;
+    top:-120px;
+    left:-120px;
+}
+
+.glow2{
+    width:400px;
+    height:400px;
+    background:#8b5cf6;
+    bottom:-140px;
+    right:-120px;
+}
+
+/* Card */
+
+.error-card{
+    width:90%;
+    max-width:650px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:35px;
+
+    padding:60px 40px;
+
+    text-align:center;
+
+    backdrop-filter:blur(20px);
+
+    position:relative;
+    z-index:10;
+}
+
+.error-icon{
+    width:95px;
+    height:95px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(to right,#ef4444,#dc2626);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:auto;
+
+    margin-bottom:30px;
+
+    font-size:42px;
+
+    color:white;
+}
+
+.error-card h1{
+    color:white;
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.error-card p{
+    color:#cbd5e1;
+    line-height:1.9;
+    margin-bottom:35px;
+}
+
+.error-btn{
+    padding:18px 35px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(to right,#2563eb,#8b5cf6);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="error-card">
+
+    <div class="error-icon">
+        ❌
+    </div>
+
+    <h1>
+        Email Already Registered
+    </h1>
+
+    <p>
+        This email is already connected with an account.
+        Please login or use another email address.
+    </p>
+
+    <a href="/login">
+
+        <button class="error-btn">
+            Continue To Login
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

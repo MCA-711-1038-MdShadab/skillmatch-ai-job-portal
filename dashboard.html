@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div>
+            <h2>🚀 AI JobPortal</h2>
+
+            <ul>
+                <li><a href="/dashboard">🏠 Dashboard</a></li>
+                <li><a href="#jobs-section">💼 Jobs</a></li>
+                <li><a href="#resume-section">📄 Resume</a></li>
+                <li><a href="/admin">⚙️ Admin</a></li>
+            </ul>
+        </div>
+
+        <a href="/logout" class="logout-btn">🚪 Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+
+            <div>
+                <h1>Welcome, {{ session['user'] }}</h1>
+                <p>Your AI career assistant is ready 🚀</p>
+            </div>
+
+            <div class="profile-box">
+                👤 Active User
+            </div>
+
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+
+            <div class="hero-text">
+                <h2>🚀 AI Career Assistant</h2>
+                <p>
+                    Discover smarter opportunities, analyze your resume,
+                    improve your skills and grow your tech career with AI.
+                </p>
+
+                <a href="#jobs-section">
+                    <button>Explore Jobs</button>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop" alt="AI Dashboard">
+            </div>
+
+        </div>
+
+        <!-- Analytics Cards -->
+        <div class="cards">
+
+            <div class="card gradient1">
+                <h3>📄 Jobs Applied</h3>
+                <p>{{ applied_count }}</p>
+            </div>
+
+            <div class="card gradient2">
+                <h3>💼 Recommended Jobs</h3>
+                <p>{{ recommended_count }}</p>
+            </div>
+
+            <div class="card gradient3">
+                <h3>🟢 Profile Status</h3>
+                <p>{{ profile_status }}</p>
+            </div>
+
+        </div>
+
+        <!-- Jobs Section -->
+        <div class="section" id="jobs-section">
+
+            <div class="section-header">
+                <h2>🔥 Recommended Jobs</h2>
+            </div>
+
+            <div class="job-list">
+
+                {% for job in jobs %}
+
+                <div class="job-card">
+
+                    <div class="job-top">
+                        <h3>{{ job[1] }}</h3>
+                        <span class="badge">AI Match</span>
+                    </div>
+
+                    <p>📍 {{ job[2] }}</p>
+                    <p>🛠 {{ job[3] }}</p>
+
+                    <a href="/apply/{{ job[0] }}">
+                        <button>Apply Now</button>
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="section" id="resume-section">
+
+            <div class="section-header">
+                <h2>📄 Upload Resume</h2>
+            </div>
+
+            <div class="resume-box">
+
+                <p>
+                    Upload your resume for AI-powered skill analysis,
+                    missing skill detection and better recommendations 🚀
+                </p>
+
+                <form action="/upload_resume" method="POST" enctype="multipart/form-data">
+
+                    <input type="file" name="resume" required>
+
+                    <button type="submit">Upload Resume</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Applied Jobs -->
+        <div class="section">
+
+            <div class="section-header">
+                <h2>📌 Applied Jobs</h2>
+            </div>
+
+            <div class="job-list">
+
+                {% for job in applied_jobs %}
+
+                <div class="job-card applied-card">
+
+                    <h3>{{ job[1] }}</h3>
+
+                    <p>📍 {{ job[2] }}</p>
+
+                    <a href="/cancel_application/{{ job[0] }}">
+                        <button class="cancel-btn">❌ Cancel</button>
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ company }} Interview Questions</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    padding:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+.question-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.question-card:hover{
+    transform:translateY(-3px);
+}
+
+.question-card h3{
+    color:#2563eb;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 25px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🎤 {{ company }} Interview Questions</h1>
+
+        <p>
+            Top Interview Questions for Placement Preparation
+        </p>
+
+    </div>
+
+    {% for question in questions %}
+
+    <div class="question-card">
+
+        <h3>Q{{ loop.index }}. {{ question }}</h3>
+
+    </div>
+
+    {% endfor %}
+
+    <a href="/" class="back-btn">
+        ⬅ Back To Home
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Style Jobs</title>
+
+    <style>
+
+        body{
+            background:#f3f2ef;
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:40px auto;
+        }
+
+        .heading{
+            margin-bottom:30px;
+        }
+
+        .heading h1{
+            color:#0a66c2;
+        }
+
+        .job-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+            gap:25px;
+        }
+
+        .job-card{
+            background:white;
+            border-radius:18px;
+            padding:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+            transition:0.3s;
+            border:1px solid #ddd;
+        }
+
+        .job-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .top{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:20px;
+        }
+
+        .top img{
+            width:65px;
+            height:65px;
+            border-radius:12px;
+            object-fit:cover;
+            border:1px solid #ddd;
+        }
+
+        .company h2{
+            margin:0;
+            font-size:22px;
+            color:#111;
+        }
+
+        .company p{
+            margin-top:6px;
+            color:#555;
+        }
+
+        .match-box{
+            background:#d1fae5;
+            color:#065f46;
+            padding:8px 14px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:bold;
+            width:max-content;
+            margin-bottom:15px;
+        }
+
+        .tags{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin:20px 0;
+        }
+
+        .tag{
+            background:#e8f3ff;
+            color:#0a66c2;
+            padding:8px 14px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        .apply-btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#0a66c2;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .apply-btn:hover{
+            background:#004182;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+
+        <h1>
+            🔍 Real Jobs for "{{ role }}"
+        </h1>
+
+        <p>
+            📍 {{ location }}
+        </p>
+
+    </div>
+
+    <div class="job-grid">
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <div class="top">
+
+                <img src="{{ job.get('employer_logo', 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png') }}">
+
+                <div class="company">
+
+                    <h2>
+                        {{ job.get("job_title", "No Title") }}
+                    </h2>
+
+                    <p>
+                        🏢 {{ job.get("employer_name", "Company") }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="match-box">
+                🤖 {{ job.match }}
+            </div>
+
+            <div class="tags">
+
+                <div class="tag">
+                    📍 {{ job.get("job_city", "Location") }}
+                </div>
+
+                <div class="tag">
+                    💼 {{ job.get("job_employment_type", "Full Time") }}
+                </div>
+
+                <div class="tag">
+                    🌍 Remote
+                </div>
+
+            </div>
+
+            <a href="{{ job.get('job_apply_link', '#') }}" target="_blank">
+
+                <button class="apply-btn">
+                    Apply Now
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

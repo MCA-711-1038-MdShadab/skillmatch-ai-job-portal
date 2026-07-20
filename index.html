@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillMatch AI</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+    <div class="logo">
+        Skill<span>Match</span> AI
+    </div>
+
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+        <li><a href="/admin">Admin</a></li>
+    </ul>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            🚀 AI Powered Career Platform
+        </div>
+
+        <h1>
+            Find Your Dream Job With
+            <span>Smart AI Matching</span>
+        </h1>
+
+        <p>
+            Upload your resume, analyze your skills,
+            check AI resume score and discover jobs
+            that perfectly match your profile.
+        </p>
+
+        <!-- Search Box -->
+
+        <form class="search-box" action="/search" method="GET">
+
+            <select name="role">
+                <option>Python Developer</option>
+                <option>Frontend Developer</option>
+                <option>Data Analyst</option>
+                <option>Java Developer</option>
+                <option>AI Engineer</option>
+            </select>
+
+            <select name="location">
+                <option>Delhi</option>
+                <option>Bangalore</option>
+                <option>Mumbai</option>
+                <option>Hyderabad</option>
+                <option>Remote</option>
+            </select>
+
+            <button type="submit">
+                Search Jobs
+            </button>
+
+        </form>
+
+        <div class="popular-searches">
+
+            <span>Popular:</span>
+
+            <a href="#">Python</a>
+            <a href="#">React</a>
+            <a href="#">Data Science</a>
+            <a href="#">AI Engineer</a>
+            <a href="#">Remote Jobs</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI Resume Section -->
+
+<section class="resume-section">
+
+    <div class="resume-card">
+
+        <div class="resume-left">
+
+            <div class="mini-tag">
+                🤖 AI Resume Analyzer
+            </div>
+
+            <h2>
+                Check Your Resume Score
+            </h2>
+
+            <p>
+                Upload your resume and get AI score,
+                missing skills analysis and smart
+                career recommendations instantly.
+            </p>
+
+            <a href="/dashboard">
+                <button>
+                    Upload Resume
+                </button>
+            </a>
+
+        </div>
+
+        <div class="resume-right">
+
+            <div class="score-box">
+
+                <h1>92%</h1>
+                <p>Resume Strength</p>
+
+            </div>
+
+            <div class="resume-stats">
+
+                <div class="stat">
+                    <h3>AI Match</h3>
+                    <span>Excellent</span>
+                </div>
+
+                <div class="stat">
+                    <h3>ATS Score</h3>
+                    <span>Optimized</span>
+                </div>
+
+                <div class="stat">
+                    <h3>Job Matches</h3>
+                    <span>120+</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Features -->
+
+<section class="features">
+
+    <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h2>AI Recommendations</h2>
+        <p>Smart job suggestions based on your skills.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">📄</div>
+        <h2>Resume Analysis</h2>
+        <p>Get AI score and improve your resume quality.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">💼</div>
+        <h2>Real Jobs</h2>
+        <p>Explore real-time opportunities instantly.</p>
+    </div>
+
+</section>
+
+<!-- Interview Preparation Center -->
+
+<section class="interview-center">
+
+    <div class="section-heading">
+        <h2>🎤 Interview Preparation Center</h2>
+        <p>
+            Practice company-wise and role-based interview questions.
+        </p>
+    </div>
+
+    <div class="interview-wrapper">
+
+        <!-- Company Questions -->
+
+        <div class="interview-box">
+
+            <h3>🏢 Interview Questions by Company</h3>
+
+            <div class="question-list">
+
+                <a href="/tcs_interview" class="question-item">
+                    <span>TCS</span>
+                    <small>2500+ Questions</small>
+                </a>
+
+                <a href="/accenture_interview" class="question-item">
+                    <span>Accenture</span>
+                    <small>2000+ Questions</small>
+                </a>
+
+                <a href="/infosys_interview" class="question-item">
+                    <span>Infosys</span>
+                    <small>1800+ Questions</small>
+                </a>
+
+                <a href="/wipro_interview" class="question-item">
+                    <span>Wipro</span>
+                    <small>1500+ Questions</small>
+                </a>
+
+                <a href="/amazon_interview" class="question-item">
+                    <span>Amazon</span>
+                    <small>1700+ Questions</small>
+                </a>
+
+                <a href="/cognizant_interview" class="question-item">
+                    <span>Cognizant</span>
+                    <small>1600+ Questions</small>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Role Questions -->
+
+        <div class="interview-box">
+
+            <h3>💼 Interview Questions by Role</h3>
+
+            <div class="question-list">
+
+                <a href="/python_interview" class="question-item">
+                    <span>Python Developer</span>
+                    <small>1200+ Questions</small>
+                </a>
+
+                <a href="/java_interview" class="question-item">
+                    <span>Java Developer</span>
+                    <small>1100+ Questions</small>
+                </a>
+
+                <a href="/frontend_interview" class="question-item">
+                    <span>Frontend Developer</span>
+                    <small>900+ Questions</small>
+                </a>
+
+                <a href="/data_analyst_interview" class="question-item">
+                    <span>Data Analyst</span>
+                    <small>950+ Questions</small>
+                </a>
+
+                <a href="/ai_interview" class="question-item">
+                    <span>AI Engineer</span>
+                    <small>700+ Questions</small>
+                </a>
+
+                <a href="/software_interview" class="question-item">
+                    <span>Software Engineer</span>
+                    <small>1500+ Questions</small>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+    © 2026 SkillMatch AI | Smart AI Career Platform 🚀
+</footer>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillMatch AI Admin Panel</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🚀 SkillMatch AI
+    </div>
+
+    <ul>
+
+        <li class="active">
+            <a href="/admin">📊 Dashboard</a>
+        </li>
+
+        <li>
+            <a href="/admin/users">👥 Users</a>
+        </li>
+
+        <li>
+            <a href="/admin/jobs">💼 Jobs</a>
+        </li>
+
+        <li>
+            <a href="/admin/applications">📄 Applications</a>
+        </li>
+
+        <li>
+            <a href="/logout">🚪 Logout</a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <!-- Topbar -->
+
+    <div class="topbar">
+
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome back, Admin 🚀</p>
+        </div>
+
+        <div class="admin-profile">
+            👑 Admin
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h2>{{ total_users }}</h2>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_applications }}</h2>
+            <p>Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_jobs }}</h2>
+            <p>Active Jobs</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>95%</h2>
+            <p>AI Accuracy</p>
+        </div>
+
+    </div>
+
+    <!-- Dashboard Grid -->
+
+    <div class="dashboard-grid">
+
+        <!-- Analytics -->
+
+        <div class="analytics-card">
+
+            <h2>📈 AI Hiring Analytics</h2>
+
+            <div class="chart">
+
+                <div class="bar bar1"></div>
+                <div class="bar bar2"></div>
+                <div class="bar bar3"></div>
+                <div class="bar bar4"></div>
+                <div class="bar bar5"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Jobs Card -->
+
+        <div class="jobs-card">
+
+            <h2>💼 Platform Status</h2>
+
+            <div class="job-item">
+                <div>
+                    <h3>AI Matching</h3>
+                    <p>System Running</p>
+                </div>
+
+                <span>95%</span>
+            </div>
+
+            <div class="job-item">
+                <div>
+                    <h3>Resume Analysis</h3>
+                    <p>Active</p>
+                </div>
+
+                <span>ON</span>
+            </div>
+
+            <div class="job-item">
+                <div>
+                    <h3>Job Search API</h3>
+                    <p>Connected</p>
+                </div>
+
+                <span>LIVE</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Users -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+                <h2>👥 Recent Users</h2>
+                <p>Latest registered users on platform</p>
+            </div>
+
+        </div>
+
+        <table>
+
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Status</th>
+            </tr>
+
+            {% for user in recent_users %}
+
+            <tr>
+
+                <td>
+
+                    <div class="user-info">
+
+                        <div class="user-avatar">
+                            {{ user[1][0] }}
+                        </div>
+
+                        <div>
+                            <h4>{{ user[1] }}</h4>
+                            <p>ID: {{ user[0] }}</p>
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>{{ user[2] }}</td>
+
+                <td>
+                    <span class="premium-status">
+                        Active
+                    </span>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Submitted</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='success.css') }}">
+
+</head>
+
+<body>
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="icon">✅</div>
+
+        <h1>Application Submitted!</h1>
+
+        <p>
+            Your application has been successfully submitted.
+            Our team will review your profile soon 🚀
+        </p>
+
+        <h3>💼 Required Skills</h3>
+
+        <ul>
+
+            {% for skill in job_skills %}
+
+            <li>🔹 {{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% if user_skills %}
+
+            <h3>🧠 Your Skills</h3>
+
+            <ul>
+
+                {% for skill in user_skills %}
+
+                <li>✔ {{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% if missing_skills %}
+
+                <h3>🚀 Missing Skills</h3>
+
+                <ul>
+
+                    {% for skill in missing_skills %}
+
+                    <li>❌ {{ skill }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>
+                    ✅ Your skills perfectly match this job 🚀
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p>
+    📄 Upload your resume for AI-based skill analysis
+    and better recommendations 🚀
+</p>
+
+<form action="/upload_resume" method="POST" enctype="multipart/form-data">
+
+    <input type="file" name="resume" required>
+
+    <button type="submit">Upload Resume</button>
+
+</form>
+        {% endif %}
+
+        <a href="/dashboard">
+            <button>Back to Dashboard</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Applications</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+<body>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <div>
+            <h1>📄 Applications Page</h1>
+            <p>All Job Applications</p>
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>User Email</th>
+                <th>Job ID</th>
+            </tr>
+
+            {% for app in applications %}
+
+            <tr>
+
+                <td>{{ app[0] }}</td>
+                <td>{{ app[1] }}</td>
+                <td>{{ app[2] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
