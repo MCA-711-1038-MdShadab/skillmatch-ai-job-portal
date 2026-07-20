@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.success-card h1 {
+    margin-bottom: 15px;
+}
+
+.success-card p {
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.success-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.success-card button:hover {
+    transform: translateY(-3px);
+}
+form {
+    margin-top: 20px;
+}
+
+input[type="file"] {
+    margin-bottom: 15px;
+    color: white;
+}
+
+form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    transform: translateY(-3px);
+}
